@@ -59,19 +59,23 @@ html{scroll-behavior:smooth}
 
 <nav aria-label="Điều hướng" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px">
 <a href="#top" style="font-family: 'Phudu', sans-serif; font-weight: 700; font-size: 20px; color: #ffffff; text-decoration: none; padding: 8px 0">Kết nối thủ thư 2027</a>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; font-weight: 500">
+<div style="display: flex; flex-wrap: wrap; gap: 0 clamp(6px, 2vw, 22px); font-size: clamp(14px, 3.8vw, 16px); font-weight: 500">
 <a href="#chu-de" style="color: #ffffff; text-decoration: none; padding: 10px 0">Chủ đề</a>
 <a href="#dien-gia" style="color: #ffffff; text-decoration: none; padding: 10px 0">Diễn giả</a>
 <a href="#dang-ky" style="color: #ffffff; text-decoration: none; padding: 10px 0">Đăng ký</a>
 <a href="#tham-gia" style="color: #ffffff; text-decoration: none; padding: 10px 0">Phòng họp</a>
+<a href="#lien-he" style="color: #ffffff; text-decoration: none; padding: 10px 0">Liên hệ</a>
 </div>
 </nav>
 
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 24px 24px 90px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
-<div style="flex: 1 1 480px; min-width: 0; padding-bottom: 60px">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px 24px 0">
 <p style="margin: 0 0 18px; font-size: 18px; font-weight: 600; color: #f6c453">Chương trình Kết nối thủ thư đón chào 2027</p>
-<h1 style="margin: 0; font-family: 'Phudu', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.12; text-wrap: balance">Giải pháp triển khai nguồn tài nguyên giáo dục mở tại Đại học Huế</h1>
-<p style="margin: 24px 0 0; font-size: 20px; line-height: 1.5; font-weight: 500">14h00 – 16h30, thứ Hai, 28/12/2026</p>
+<h1 style="margin: 0; font-family: 'Phudu', sans-serif; font-weight: 800; font-size: clamp(30px, calc((100vw - 64px) / 22), 52px); line-height: 1.16"><span style="display: block">Giải pháp triển khai</span><span style="display: block; text-wrap: balance">nguồn tài nguyên giáo dục mở tại Đại học Huế</span></h1>
+</div>
+
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px 24px 84px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 48px">
+<div style="flex: 1 1 480px; min-width: 0; padding-bottom: 20px">
+<p style="margin: 0; font-size: clamp(19px, 5vw, 26px); line-height: 1.4; font-weight: 600">14h00 – 16h30, thứ Hai, 28/12/2026</p>
 <p style="margin: 6px 0 0; font-size: 20px; line-height: 1.5; font-weight: 500; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6c453" stroke-width="2" stroke-linejoin="round" style="flex: none"><rect x="2.5" y="6" width="13" height="12" rx="2.5"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5z"></path></svg><span>Trực tuyến qua <a href="https://meet.google.com/cvj-rkor-ppe" style="color: #ffffff">Google Meet</a></span></p>
 <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#dang-ky" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; background: #d3243a; color: #ffffff; font-weight: 700; text-decoration: none">Đăng ký tham gia</a>
@@ -80,7 +84,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <div style="flex: 1 1 400px; min-width: 0; display: flex; justify-content: center">
-<svg role="img" aria-label="Cây thông Noel xếp từ những cuốn sách, mỗi tầng là một quyền của tài nguyên giáo dục mở: giữ lại, dùng lại, điều chỉnh, phối trộn, chia sẻ lại" viewBox="0 0 520 610" style="width: 100%; max-width: 520px; height: auto; display: block">
+<svg role="img" aria-label="Cây thông Noel xếp từ những cuốn sách, mỗi tầng là một quyền của tài nguyên giáo dục mở: giữ lại, dùng lại, điều chỉnh, phối trộn, chia sẻ lại" viewBox="0 0 520 610" style="width: 100%; max-width: 400px; height: auto; display: block">
 <ellipse cx="260" cy="582" rx="230" ry="18" fill="#a9cfbf"></ellipse>
 <path fill="#f6c453" d="M260 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31-23-21 31-4z"></path>
 <path fill="#d99a22" d="M260 6l13 28 31 4-23 21 6 31-27-15z"></path>
@@ -212,16 +216,17 @@ html{scroll-behavior:smooth}
 </section>
 
 </main>
-<footer style="background: #0e3b31; color: #ffffff">
+<footer id="lien-he" style="background: #0e3b31; color: #ffffff">
 <div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px 32px">
-<h2 style="margin: 0 0 28px; font-family: 'Phudu', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Đơn vị tổ chức</h2>
+<h2 style="margin: 0 0 28px; font-family: 'Phudu', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Liên hệ đơn vị tổ chức</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 56px">
-<div><h3 style="margin: 0; font-size: 20px; line-height: 1.35">Trung tâm Học liệu số</h3><p style="margin: 6px 0 14px">Viện Chuyển đổi số và Học liệu – Đại học Huế</p><p style="margin: 0; font-size: 16px; color: #cfe6dc">20 Lê Lợi, phường Thuận Hóa, TP. Huế<br>0234 3829984 · cdshl@hueuni.edu.vn<br><a href="https://idter.hueuni.edu.vn" style="color: #f6c453">idter.hueuni.edu.vn</a></p></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.35">Trung tâm Học liệu số</h3><p style="margin: 6px 0 14px">Viện Chuyển đổi số và Học liệu – Đại học Huế</p><p style="margin: 0; font-size: 16px; color: #cfe6dc">20 Lê Lợi, phường Thuận Hóa, TP. Huế<br>Điện thoại: <a href="tel:+842343829984" style="color: #f6c453">0234 3829984</a><br>Email: <a href="mailto:cdshl@hueuni.edu.vn" style="color: #f6c453">cdshl@hueuni.edu.vn</a><br>Website: <a href="https://idter.hueuni.edu.vn" style="color: #f6c453">idter.hueuni.edu.vn</a></p></div>
 <div><h3 style="margin: 0; font-size: 20px; line-height: 1.35">Trung tâm Thông tin – Thư viện</h3><p style="margin: 6px 0 0">Trường Đại học Nguyễn Tất Thành</p></div>
 </div>
 <p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #1f5b4c; font-family: 'Phudu', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; color: #f6c453">Giáng sinh an lành, chúc mừng năm mới 2027!</p>
 </div>
 </footer>
+<a id="totop" href="#top" aria-label="Về đầu trang" title="Về đầu trang" style="position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 52px; height: 52px; border-radius: 50%; background: #f6c453; color: #0e3b31; border: 2px solid #0e3b31; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e3b31" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"></path></svg></a>
 </div>
 <script>
 // ==== CẤU HÌNH: sửa tại đây khi cần ====
@@ -244,6 +249,11 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
+
+const up = $('totop');
+const showUp = () => { up.hidden = scrollY < 500; };
+addEventListener('scroll', showUp, { passive: true });
+showUp();
 
 let tried = false;
 function read() {
