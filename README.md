@@ -8,3 +8,5 @@ Trang tĩnh, không cần build. Vercel tự cập nhật mỗi khi nhánh `main
 - `assets/`: logo, ảnh diễn giả, ảnh xem trước khi chia sẻ link.
 
 Người đăng ký điền trên trang, Google Form mở ra với các ô điền sẵn và họ bấm **Gửi** tại đó.
+
+Trang chính: https://ket-noi-thu-thu-2027.vercel.app/
