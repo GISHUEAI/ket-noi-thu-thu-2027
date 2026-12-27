@@ -12,11 +12,6 @@ async function send(d) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET' && process.env.VERCEL && req.query.kiemtra === '1') {
-    // KIỂM TRA TẠM: gửi nhóm đối tượng không hợp lệ, Google phải từ chối nên không tạo phiếu nào
-    try { return res.status(200).json(await send({ hoten: 'x', donvi: 'x', email: 'x', sdt: 'x', nhom: 'khong-hop-le', ok: '' })); }
-    catch (e) { return res.status(200).json({ error: String(e) }); }
-  }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   const d = {};
