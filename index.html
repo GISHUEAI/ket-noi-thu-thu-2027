@@ -21,12 +21,13 @@
 body{margin:0;background:#0e3b31}
 a{color:#b51d2e}a:hover{color:#8c1322}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d99a22;outline-offset:3px}
+.tab{transition:background-color .15s,color .15s}.tab:hover,.tab:focus-visible{background:#f6c453!important;color:#0e3b31!important}
 @keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
 @keyframes glow{50%{opacity:.35}}
 .snow{animation:fall 14s ease-in-out infinite alternate}
 .bulb{animation:glow 2.6s ease-in-out infinite}
 .late{animation-delay:1.3s}
-@media (prefers-reduced-motion:reduce){.snow,.bulb{animation:none}}
+@media (prefers-reduced-motion:reduce){.snow,.bulb{animation:none}.tab{transition:none}}
 html{scroll-behavior:smooth}
 [hidden]{display:none!important}
 .opt:has(:checked){background:#dcefe5!important;border-color:#0e3b31!important}
@@ -60,12 +61,12 @@ html{scroll-behavior:smooth}
 
 <nav aria-label="Điều hướng" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px">
 <a href="#top" style="font-family: 'Phudu', sans-serif; font-weight: 700; font-size: 20px; color: #ffffff; text-decoration: none; padding: 8px 0">Kết nối thủ thư 2027</a>
-<div style="display: flex; flex-wrap: wrap; gap: 0 clamp(6px, 2vw, 22px); font-size: clamp(14px, 3.8vw, 16px); font-weight: 500">
-<a href="#chu-de" style="color: #ffffff; text-decoration: none; padding: 10px 0">Chủ đề</a>
-<a href="#dien-gia" style="color: #ffffff; text-decoration: none; padding: 10px 0">Diễn giả</a>
-<a href="#dang-ky" style="color: #ffffff; text-decoration: none; padding: 10px 0">Đăng ký</a>
-<a href="#tham-gia" style="color: #ffffff; text-decoration: none; padding: 10px 0">Phòng họp</a>
-<a href="#lien-he" style="color: #ffffff; text-decoration: none; padding: 10px 0">Liên hệ</a>
+<div style="display: flex; gap: clamp(0px, .4vw, 4px); padding: clamp(2px, .6vw, 5px); border-radius: 12px; background: #1f5b4c; border: 1px solid #3b7d6b; font-size: clamp(13px, 3.5vw, 16px); font-weight: 600; white-space: nowrap">
+<a class="tab" href="#chu-de" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 clamp(3px, calc(2.2vw - 4.8px), 18px); border-radius: 8px">Chủ đề</a>
+<a class="tab" href="#dien-gia" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 clamp(3px, calc(2.2vw - 4.8px), 18px); border-radius: 8px">Diễn giả</a>
+<a class="tab" href="#dang-ky" style="background: #d3243a; color: #ffffff; text-decoration: none; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 clamp(3px, calc(2.2vw - 4.8px), 18px); border-radius: 8px">Đăng ký</a>
+<a class="tab" href="#tham-gia" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 clamp(3px, calc(2.2vw - 4.8px), 18px); border-radius: 8px">Phòng họp</a>
+<a class="tab" href="#lien-he" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 clamp(3px, calc(2.2vw - 4.8px), 18px); border-radius: 8px">Liên hệ</a>
 </div>
 </nav>
 
