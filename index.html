@@ -31,6 +31,7 @@ html{scroll-behavior:smooth}
 [hidden]{display:none!important}
 .opt:has(:checked){background:#dcefe5!important;border-color:#0e3b31!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#gui:disabled{opacity:.7;cursor:wait}
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 56px; align-items: flex-end">
 <h2 style="flex: 1 1 380px; min-width: 0; margin: 0; font-family: 'Phudu', sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">Đăng ký tham gia</h2>
-<p style="flex: 1 1 440px; min-width: 0; margin: 0">Điền thông tin bên dưới rồi bấm nút. Google Form sẽ mở ra với các ô đã điền sẵn, quý vị bấm <strong>Gửi</strong> tại đó để hoàn tất.</p>
+<p style="flex: 1 1 440px; min-width: 0; margin: 0">Điền thông tin bên dưới rồi bấm <strong>Gửi đăng ký</strong>. Trang sẽ báo ngay khi đăng ký được ghi nhận.</p>
 </div>
 <form id="reg" novalidate style="margin-top: 32px; background: #ffffff; border-radius: 12px; padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 22px 32px">
 <div><label for="hoten" style="display: block; margin-bottom: 6px; font-weight: 600">Họ và tên</label><input id="hoten" type="text" autocomplete="name" placeholder="Nhập đầy đủ họ và tên" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 10px 14px; border: 1.5px solid #5c7f74; border-radius: 8px; background: #ffffff; color: #12332b; font: inherit"><p id="err-hoten" role="alert" hidden style="margin: 6px 0 0; font-size: 15px; color: #b51d2e"></p></div>
@@ -186,10 +187,16 @@ html{scroll-behavior:smooth}
 <div style="grid-column: 1 / -1"><label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 8px 0"><input id="xacnhan" type="checkbox" style="flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: #0e3b31"><span>Tôi xác nhận các thông tin đăng ký là chính xác và đồng ý tham gia chương trình.</span></label>
 <p id="err-ok" role="alert" hidden style="margin: 4px 0 0; font-size: 15px; color: #b51d2e"></p></div>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
-<button type="submit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border: 0; border-radius: 8px; background: #d3243a; color: #ffffff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer">Mở Google Form để gửi</button>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSc6lVaC1zbbPZAli_tudYdIe8tsOtFDhLiMzbtVVTnN5Gcjbg/viewform" target="_blank" rel="noopener" style="padding: 10px 0">Điền trực tiếp trên Google Form</a>
+<button id="gui" type="submit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border: 0; border-radius: 8px; background: #d3243a; color: #ffffff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer">Gửi đăng ký</button>
 </div>
+<div id="loi" role="alert" hidden style="grid-column: 1 / -1; padding: 16px 20px; border-radius: 8px; background: #f7dfe2; color: #7c1220"><strong>Chưa gửi được đăng ký.</strong> Quý vị thử bấm lại, hoặc <a id="mo" href="#" target="_blank" rel="noopener" style="color: #7c1220; font-weight: 700">mở Google Form đã điền sẵn</a> và bấm Gửi tại đó.</div>
+<div aria-hidden="true" style="position: absolute; left: -9999px"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 </form>
+<div id="xong" tabindex="-1" role="status" hidden style="margin-top: 32px; background: #ffffff; border-radius: 12px; padding: clamp(24px, 4vw, 48px); outline: none">
+<h3 style="margin: 0; font-family: 'Phudu', sans-serif; font-size: 30px; line-height: 1.2; color: #0e3b31">Đã ghi nhận đăng ký</h3>
+<p style="margin: 12px 0 24px; max-width: 640px">Cảm ơn <strong id="ten" style="overflow-wrap: anywhere"></strong>. Hẹn gặp quý vị lúc 14h00, thứ Hai 28/12/2026, tại phòng <a href="https://meet.google.com/cvj-rkor-ppe">meet.google.com/cvj-rkor-ppe</a>.</p>
+<button id="nua" type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border: 0; border-radius: 8px; background: #d3243a; color: #ffffff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer">Đăng ký thêm người khác</button>
+</div>
 </div>
 </section>
 
@@ -280,11 +287,36 @@ $('reg').addEventListener('submit', (e) => {
   const d = read();
   const bad = check(d);
   if (bad) { (bad === 'ok' ? $('xacnhan') : bad === 'nhom' ? document.querySelector('input[name=nhom]') : $(bad)).focus(); return; }
-  const q = ['usp=pp_url', ...Object.keys(ENTRY).map((k) => 'entry.' + ENTRY[k] + '=' + encodeURIComponent(d[k]))].join('&');
-  const url = FORM + '?' + q;
-  const w = window.open(url, '_blank');
-  if (w) w.opener = null; else location.href = url;
+  send(d);
 });
+
+const googleUrl = (d) => FORM + '?' + ['usp=pp_url', ...Object.keys(ENTRY).map((k) => 'entry.' + ENTRY[k] + '=' + encodeURIComponent(d[k]))].join('&');
+async function send(d) {
+  const b = $('gui');
+  if (b.disabled) return;
+  b.disabled = true;
+  b.textContent = 'Đang gửi…';
+  $('loi').hidden = true;
+  let ok = false;
+  try {
+    const r = await fetch('/api/dang-ky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, website: $('website').value }) });
+    ok = r.ok && (await r.json()).ok === true;
+  } catch (e) { /* mất mạng: hiện đường dự phòng bên dưới */ }
+  b.disabled = false;
+  b.textContent = 'Gửi đăng ký';
+  if (ok) {
+    $('ten').textContent = d.hoten;
+    $('reg').reset();
+    tried = false;
+    $('reg').hidden = true;
+    $('xong').hidden = false;
+    $('xong').focus();
+  } else {
+    $('mo').href = googleUrl(d);
+    $('loi').hidden = false;
+  }
+}
+$('nua').addEventListener('click', () => { $('xong').hidden = true; $('reg').hidden = false; $('hoten').focus(); });
 </script>
 </body>
 </html>
